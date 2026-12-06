@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Time Quiz · Grade 6 Math</title>
+<meta name="description" content="A 60-question practice quiz for grade 6 math on factors, multiples, primes, GCF, LCM and prime factorization, with an explanation after every answer.">
+<meta property="og:title" content="Prime Time Quiz · Grade 6 Math">
+<meta property="og:description" content="60 questions on factors, multiples and primes in three levels, with explanations after every answer.">
+<meta property="og:image" content="preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0f1320);--card:light-dark(#ffffff,#171c2c);--ink:light-dark(#1a2030,#e9ecf4);--mute:light-dark(#525b6e,#a6aec0);--line:light-dark(#dfe3ec,#2b3247);--grid:light-dark(#e9edf5,#1a2032);--blue:light-dark(#1f4fd1,#7ea2ff);--blue2:light-dark(#173da6,#a8c0ff);--red:light-dark(#d93a2b,#ff7a6b);--ok:light-dark(#1b7a4b,#5fd39a);--okbg:light-dark(#e6f4ec,#12301f);--bad:light-dark(#b8380a,#ff9a6e);--badbg:light-dark(#fdeee5,#3a1a0e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:48px;padding:0 26px;border-radius:12px;border:0;background:var(--blue);color:light-dark(#fff,#0f1320);font-weight:600;font-size:16px}
+.btn:hover:not(:disabled){background:var(--blue2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue)}
+.hide{display:none!important}
+header{border-left:4px solid var(--red);padding-left:18px;margin-bottom:28px}
+header h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;text-wrap:balance}
+header p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(20,30,60,.15)}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.lv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:16px 18px;min-height:88px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.lv:hover{border-color:var(--blue)}
+.lv b{font-family:"Space Grotesk",sans-serif;font-size:20px}
+.lv span{color:var(--mute);font-size:14px}
+.lv .best{color:var(--blue);font-weight:600}
+.namerow{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.namerow label{font-weight:600;font-size:14px}
+.namerow input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:360px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);font-weight:500}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px;background:var(--okbg);color:var(--ok)}
+.tag.Medium{background:light-dark(#fff3d6,#352a0d);color:light-dark(#8a5a00,#ffd27a)}
+.tag.Hard{background:var(--badbg);color:var(--bad)}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:12px 0 22px}
+.track i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .35s ease}
+.qtext{font-size:clamp(19px,2.6vw,22px);font-weight:600;line-height:1.45;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;justify-content:center;min-height:68px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:500;position:relative;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt.dim{opacity:.5}
+.opt kbd{position:absolute;top:6px;left:10px;font:600 11px Inter,sans-serif;color:var(--mute)}
+.fb{margin:20px 0 0;padding:14px 16px;border-radius:12px;font-size:15.5px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.score{font-size:clamp(64px,14vw,104px);line-height:1;font-weight:700;color:var(--blue);margin:6px 0}
+.rows{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) 60px;align-items:center;gap:12px;font-size:15px}
+.row .m{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--blue)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.miss{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.miss li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.miss .q{font-weight:600;margin-bottom:4px}
+.miss .a{color:var(--ok)}.miss .y{color:var(--bad)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+#copied{color:var(--ok);font-size:14px;align-self:center}
+footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:560px){.levels,.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1>Prime Time Quiz</h1>
+  <p>60 questions on factors, multiples and primes, in three levels. Pick a level, answer each question, and read the short explanation after every answer. No sign-up needed.</p>
+</header>
+
+<section id="start" class="card" aria-labelledby="startH">
+  <h2 id="startH" style="margin:0 0 12px;font-size:24px">Choose a level</h2>
+  <div class="namerow">
+    <label for="name">Your name (optional, shown on your result)</label>
+    <input id="name" type="text" autocomplete="off" maxlength="40" placeholder="e.g. Aisha">
+  </div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<section id="quiz" class="card hide" aria-live="polite">
+  <div class="top"><span><span id="lvTag" class="tag"></span> <span id="count"></span></span><span id="live" class="num"></span></div>
+  <div class="track" aria-hidden="true"><i id="prog" style="width:0"></i></div>
+  <p class="qtext" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div id="fb" class="fb hide"></div>
+  <div class="foot">
+    <button class="btn ghost" id="quit" type="button">Quit to levels</button>
+    <button class="btn" id="next" type="button" disabled>Next</button>
+  </div>
+</section>
+
+<section id="result" class="card hide">
+  <p id="who" style="margin:0;color:var(--mute);font-weight:600"></p>
+  <div class="score num" id="score"></div>
+  <p id="verdict" style="margin:0;font-size:18px"></p>
+  <div class="rows" id="rows"></div>
+  <div class="acts">
+    <button class="btn" id="again" type="button">Try again</button>
+    <button class="btn ghost" id="other" type="button">Choose another level</button>
+    <button class="btn ghost" id="copy" type="button">Copy my result</button>
+    <span id="copied"></span>
+  </div>
+  <h2 id="missH" style="font-size:20px;margin:30px 0 0">Questions to review</h2>
+  <ul class="miss" id="miss"></ul>
+</section>
+
+<footer>Tip: press 1–4 to answer and Enter for the next question.</footer>
+</main>
+
+<script>
+{
+// Each question: q = question, o = options (the FIRST option is the correct one; options are shuffled on screen), e = explanation.
+const Q={
+Easy:[
+{q:"Which of these numbers is prime?",o:["13","15","21","9"],e:"13 has exactly two factors, 1 and 13. 15 = 3 × 5, 21 = 3 × 7 and 9 = 3 × 3."},
+{q:"Which of these numbers is composite?",o:["12","2","7","11"],e:"12 has more than two factors (1, 2, 3, 4, 6, 12), so it is composite. The others are prime."},
+{q:"Which list shows ALL the factors of 12?",o:["1, 2, 3, 4, 6, 12","1, 2, 3, 4, 6","2, 3, 4, 6","1, 2, 4, 6, 12"],e:"Find the factor pairs: 1 × 12, 2 × 6, 3 × 4. Don’t forget 1 and the number itself."},
+{q:"Which number is a multiple of 7?",o:["28","17","27","37"],e:"7 × 4 = 28. Numbers that just end in 7 are not necessarily multiples of 7."},
+{q:"Which number is a factor of 18?",o:["6","4","5","36"],e:"6 × 3 = 18, so 6 divides 18 with no remainder. 36 is a multiple of 18, not a factor."},
+{q:"Is the number 1 prime, composite, or neither?",o:["Neither","Prime","Composite","Both"],e:"A prime has exactly two factors. 1 has only one factor (itself), so it is neither prime nor composite."},
+{q:"What is the only even prime number?",o:["2","4","0","6"],e:"2 has factors 1 and 2 only. Every other even number is also divisible by 2, so it is composite."},
+{q:"Which number is NOT a factor of 24?",o:["5","3","8","12"],e:"24 ÷ 5 leaves a remainder of 4. The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24."},
+{q:"Which list shows the first five multiples of 4?",o:["4, 8, 12, 16, 20","1, 2, 4","4, 6, 8, 10, 12","8, 12, 16, 20, 24"],e:"Multiply 4 by 1, 2, 3, 4 and 5. (1, 2, 4 are the factors of 4, not its multiples.)"},
+{q:"A number divisible by 2 always ends in…",o:["0, 2, 4, 6 or 8","0 or 5","any digit","1, 3, 5, 7 or 9"],e:"Even numbers end in an even digit, and every even number is divisible by 2."},
+{q:"Which number is divisible by 5?",o:["135","152","253","521"],e:"A number is divisible by 5 when its last digit is 0 or 5. Only 135 ends in 5."},
+{q:"Which number is divisible by 3?",o:["51","52","53","55"],e:"Add the digits: 5 + 1 = 6, and 6 is divisible by 3. So 51 = 3 × 17."},
+{q:"Which is a factor pair of 20?",o:["4 and 5","3 and 7","2 and 12","6 and 4"],e:"4 × 5 = 20. The other pairs multiply to 21, 24 and 24."},
+{q:"How many factors does the number 7 have?",o:["2","1","7","3"],e:"7 is prime, so it has exactly two factors: 1 and 7."},
+{q:"Which of these is a square number?",o:["16","18","20","24"],e:"16 = 4 × 4. A square number is a number multiplied by itself."},
+{q:"What is the smallest prime number?",o:["2","1","0","3"],e:"1 is not prime (it has only one factor), so the smallest prime is 2."},
+{q:"Which pair of numbers are BOTH prime?",o:["3 and 5","1 and 3","5 and 9","2 and 15"],e:"3 and 5 each have only two factors. 1 is not prime, 9 = 3 × 3 and 15 = 3 × 5."},
+{q:"Which of these is an odd composite number?",o:["9","7","2","10"],e:"9 is odd and has the factors 1, 3 and 9, so it is composite. 7 is prime; 2 and 10 are even."},
+{q:"6 is a factor of which number?",o:["42","20","15","32"],e:"6 × 7 = 42. The other numbers leave a remainder when divided by 6."},
+{q:"What is the value of 2³?",o:["8","6","5","9"],e:"2³ means 2 × 2 × 2 = 8, not 2 × 3."}
+],
+Medium:[
+{q:"What is the prime factorization of 36?",o:["2² × 3²","4 × 9","2 × 3 × 6","2³ × 3"],e:"36 = 2 × 2 × 3 × 3 = 2² × 3². In a prime factorization every factor must be prime (4, 9 and 6 are not)."},
+{q:"What is the prime factorization of 60?",o:["2² × 3 × 5","2 × 3 × 10","2² × 15","2 × 3² × 5"],e:"60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5, written 2² × 3 × 5."},
+{q:"What is the greatest common factor (GCF) of 12 and 18?",o:["6","3","36","2"],e:"Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The greatest shared one is 6."},
+{q:"What is the least common multiple (LCM) of 4 and 6?",o:["12","24","2","10"],e:"Multiples of 4: 4, 8, 12… Multiples of 6: 6, 12… The first shared multiple is 12."},
+{q:"What is the GCF of 24 and 36?",o:["12","6","4","72"],e:"24 = 2³ × 3 and 36 = 2² × 3². Shared primes: 2² × 3 = 12."},
+{q:"What is the LCM of 6 and 8?",o:["24","48","14","2"],e:"Multiples of 8: 8, 16, 24. 24 is the first that 6 also divides. (48 is a common multiple, but not the least.)"},
+{q:"How do you write 3 × 3 × 3 × 3 using an exponent?",o:["3⁴","4³","3 × 4","12"],e:"The base 3 is used as a factor 4 times, so the exponent is 4."},
+{q:"What is the value of 5²?",o:["25","10","7","32"],e:"5² = 5 × 5 = 25."},
+{q:"How many factors does 24 have?",o:["8","6","7","4"],e:"1, 2, 3, 4, 6, 8, 12, 24: that is 8 factors (4 factor pairs)."},
+{q:"Which number has exactly three factors?",o:["9","6","8","10"],e:"9 has factors 1, 3 and 9. The others each have four factors."},
+{q:"Which number has an ODD number of factors?",o:["25","20","18","12"],e:"25 has factors 1, 5, 25. Only square numbers have an odd number of factors, because one factor pairs with itself (5 × 5)."},
+{q:"Hot dogs come in packs of 10 and buns in packs of 8. What is the smallest number of each you can buy to have exactly the same number?",o:["40","80","18","20"],e:"This is the LCM of 10 and 8, which is 40: 4 packs of hot dogs and 5 packs of buns."},
+{q:"Ms. Shah shares 18 pencils and 24 erasers equally into kits, with nothing left over. What is the greatest number of kits she can make?",o:["6","3","12","72"],e:"This is the GCF of 18 and 24, which is 6. Each kit gets 3 pencils and 4 erasers."},
+{q:"What is the prime factorization of 45?",o:["3² × 5","5 × 9","3 × 15","3 × 5²"],e:"45 = 3 × 15 = 3 × 3 × 5 = 3² × 5. (3 × 5² would be 75.)"},
+{q:"Which number is divisible by both 2 and 3?",o:["42","32","33","34"],e:"42 is even (divisible by 2) and 4 + 2 = 6 (divisible by 3). So 42 is divisible by 6."},
+{q:"Which number is divisible by 9?",o:["234","244","254","224"],e:"A number is divisible by 9 when its digits add to a multiple of 9: 2 + 3 + 4 = 9."},
+{q:"How many factor pairs does 36 have?",o:["5","4","9","6"],e:"1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6: five pairs."},
+{q:"What number has the prime factorization 2² × 3 × 7?",o:["84","42","168","24"],e:"2² × 3 × 7 = 4 × 3 × 7 = 84."},
+{q:"What is the GCF of 15 and 28?",o:["1","3","5","7"],e:"15 = 3 × 5 and 28 = 2² × 7 share no prime factors, so their only common factor is 1. They are relatively prime."},
+{q:"Which numbers between 20 and 30 are prime?",o:["23 and 29","21, 23, 27 and 29","23, 25 and 29","Only 23"],e:"21 = 3 × 7, 25 = 5 × 5 and 27 = 3 × 9, so only 23 and 29 are prime."}
+],
+Hard:[
+{q:"One bus leaves every 12 minutes and another every 18 minutes. Both leave at 8:00 a.m. When do they next leave together?",o:["8:36 a.m.","8:30 a.m.","9:06 a.m.","8:06 a.m."],e:"Find the LCM of 12 and 18: 12 = 2² × 3, 18 = 2 × 3², so the LCM is 2² × 3² = 36 minutes."},
+{q:"What is the prime factorization of 180?",o:["2² × 3² × 5","2 × 3² × 10","2³ × 3 × 5","2² × 3 × 5²"],e:"180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 3 × 5. (10 is not prime; the others equal 120 and 300.)"},
+{q:"What is the GCF of 48 and 72?",o:["24","12","8","144"],e:"48 = 2⁴ × 3 and 72 = 2³ × 3². Take the smaller power of each shared prime: 2³ × 3 = 24. (144 is the LCM.)"},
+{q:"What is the LCM of 9, 12 and 15?",o:["180","540","36","60"],e:"9 = 3², 12 = 2² × 3, 15 = 3 × 5. Take the highest power of each prime: 2² × 3² × 5 = 180."},
+{q:"A number equals 2³ × 3 × 5. Which of these is NOT a factor of it?",o:["9","8","15","24"],e:"The number (120) has only one factor of 3, so 9 = 3² cannot divide it. 8 = 2³, 15 = 3 × 5 and 24 = 2³ × 3 all fit."},
+{q:"Two numbers have a GCF of 6 and an LCM of 72. One number is 18. What is the other?",o:["24","12","36","4"],e:"GCF × LCM = the product of the two numbers: 6 × 72 = 432, and 432 ÷ 18 = 24. Check: GCF(18, 24) = 6 and LCM = 72."},
+{q:"100 lockers start closed. Student 1 opens every locker. Student 2 goes to every 2nd locker and opens it if it is closed, or closes it if it is open. Student 3 does the same to every 3rd locker, and so on up to student 100. Which lockers end up open?",o:["The square numbers","The prime numbers","The even numbers","The multiples of 10"],e:"Each locker is opened or closed once for every factor its number has. Only square numbers have an odd number of factors, so only they finish open."},
+{q:"What is the smallest number that has exactly 6 factors?",o:["12","18","6","32"],e:"12 has 1, 2, 3, 4, 6, 12. Every number below 12 has fewer factors. (18 and 32 also have 6, but are larger.)"},
+{q:"What is the value of 3⁴ − 2⁴?",o:["65","1","4","17"],e:"3⁴ = 81 and 2⁴ = 16, so 81 − 16 = 65. You cannot just subtract the bases."},
+{q:"Use the distributive property: 6 × (10 + 4) = ?",o:["84","64","46","240"],e:"6 × 10 + 6 × 4 = 60 + 24 = 84. The 6 multiplies BOTH numbers inside the brackets."},
+{q:"Which shows 48 + 36 written using their GCF and the distributive property?",o:["12 × (4 + 3)","6 × (8 + 6)","12 × (4 + 6)","2 × (24 + 36)"],e:"The GCF of 48 and 36 is 12: 48 = 12 × 4 and 36 = 12 × 3. (6 × (8 + 6) is equal, but 6 is not the greatest common factor.)"},
+{q:"Twin primes are two primes that differ by 2. Which pair are twin primes?",o:["41 and 43","51 and 53","33 and 35","57 and 59"],e:"41 and 43 are both prime. 51 = 3 × 17, 33 = 3 × 11, 35 = 5 × 7 and 57 = 3 × 19."},
+{q:"Which statement about 91 is true?",o:["It is composite: 91 = 7 × 13","It is prime","It is composite: 91 = 3 × 31","It is composite: 91 = 9 × 11"],e:"91 ÷ 7 = 13, so 91 is composite. (3 × 31 = 93 and 9 × 11 = 99.)"},
+{q:"Mr. Rao uses all of his 36 red roses and 60 white roses to make identical bouquets. What is the greatest number of bouquets he can make?",o:["12 bouquets, each 3 red and 5 white","6 bouquets, each 6 red and 10 white","12 bouquets, each 4 red and 5 white","24 bouquets, each 1 red and 2 white"],e:"The GCF of 36 and 60 is 12. 36 ÷ 12 = 3 red and 60 ÷ 12 = 5 white per bouquet. 6 bouquets also works, but is not the greatest."},
+{q:"What is the prime factorization of 1,000?",o:["2³ × 5³","10³","2 × 5 × 100","2⁵ × 5"],e:"1,000 = 10 × 10 × 10 = (2 × 5)³ = 2³ × 5³. 10 and 100 are not prime."},
+{q:"Which number has exactly 9 factors?",o:["36","24","48","30"],e:"36: 1, 2, 3, 4, 6, 9, 12, 18, 36. 24 and 30 have 8 factors; 48 has 10."},
+{q:"I am a two-digit multiple of 7. I am 1 more than a multiple of 5, and my digits add to 10. What number am I?",o:["91","56","21","46"],e:"Multiples of 7 that end in 1 or 6: 21, 56, 91. Only 9 + 1 = 10. (46 is not a multiple of 7.)"},
+{q:"What is the value of 2³ + 4 × 3?",o:["20","36","18","14"],e:"Exponents first, then multiplication, then addition: 8 + 12 = 20."},
+{q:"One kind of cicada comes out every 13 years and another every 17 years. Both came out in 2024. In which year will they next come out together?",o:["2245","2054","2041","2465"],e:"13 and 17 are both prime, so their LCM is 13 × 17 = 221. 2024 + 221 = 2245."},
+{q:"Which number is a common multiple of 6, 8 and 10?",o:["120","60","80","48"],e:"120 ÷ 6 = 20, 120 ÷ 8 = 15, 120 ÷ 10 = 12. 60 is not divisible by 8, 80 not by 6, and 48 not by 10."}
+]};
+const LV=['Easy','Medium','Hard'];
+const DESC={Easy:'Factors, multiples, primes and divisibility rules',Medium:'Prime factorization, GCF, LCM and exponents',Hard:'Word problems, number puzzles and multi-step reasoning'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let set=[],i=0,picked=null,score=0,log=[],mode='';
+
+function drawLevels(){
+  const best=store.get('ptq-best')||{};
+  const cards=[...LV.map(l=>({k:l,t:l,d:DESC[l],n:20})),{k:'All',t:'All 60',d:'Easy, then Medium, then Hard',n:60}];
+  $('levels').innerHTML=cards.map(c=>`<button class="lv" type="button" data-k="${c.k}"><b>${c.t}</b><span>${c.n} questions · ${c.d}</span>${best[c.k]!=null?`<span class="best">Your best: ${best[c.k]}/${c.n}</span>`:''}</button>`).join('');
+}
+function start(k){
+  mode=k;
+  set=(k==='All'?LV:[k]).flatMap(l=>shuf(Q[l]).map(q=>({...q,lv:l,opts:shuf(q.o.map((t,j)=>({t,c:j===0})))})));
+  i=0;score=0;log=[];
+  $('start').classList.add('hide');$('result').classList.add('hide');$('quiz').classList.remove('hide');
+  show();window.scrollTo({top:0});
+}
+function show(){
+  const q=set[i];picked=null;
+  $('lvTag').textContent=q.lv;$('lvTag').className='tag '+q.lv;
+  $('count').textContent=`Question ${i+1} of ${set.length}`;
+  $('live').textContent=`Score ${score}`;
+  $('prog').style.width=(i/set.length*100)+'%';
+  $('qtext').textContent=q.q;
+  $('opts').innerHTML=q.opts.map((o,j)=>`<button class="opt" type="button" data-j="${j}"><kbd>${j+1}</kbd>${esc(o.t)}</button>`).join('');
+  $('fb').className='fb hide';
+  $('next').disabled=true;$('next').textContent=i+1===set.length?'See my score':'Next';
+}
+function pick(j){
+  if(picked!==null)return;
+  const q=set[i];picked=j;const right=q.opts[j].c;
+  if(right)score++;
+  log.push({q,right,yours:q.opts[j].t});
+  [...$('opts').children].forEach((el,k)=>{el.disabled=true;el.classList.add(q.opts[k].c?'ok':k===j?'no':'dim')});
+  const fb=$('fb');fb.className='fb '+(right?'ok':'no');
+  fb.innerHTML=`<strong>${right?'Correct!':'Not quite.'}</strong> ${esc(q.e)}`;
+  $('live').textContent=`Score ${score}`;
+  $('prog').style.width=((i+1)/set.length*100)+'%';
+  $('next').disabled=false;$('next').focus({preventScroll:true});
+}
+function next(){ if(picked===null)return; if(++i<set.length)show(); else finish(); }
+function finish(){
+  $('quiz').classList.add('hide');$('result').classList.remove('hide');
+  const n=set.length,name=$('name').value.trim();
+  const best=store.get('ptq-best')||{};if(best[mode]==null||score>best[mode]){best[mode]=score;store.set('ptq-best',best)}
+  $('who').textContent=(name?name+' · ':'')+(mode==='All'?'All levels':mode+' level');
+  $('score').textContent=`${score}/${n}`;
+  const p=score/n;
+  $('verdict').textContent=p===1?'Perfect score. You are a Prime Time pro!':p>=.8?'Excellent work. Just a few to look over below.':p>=.5?'Good effort. Review the explanations below and try again.':'Keep practising. Read each explanation below, then have another go.';
+  const levels=mode==='All'?LV:[mode];
+  $('rows').innerHTML=levels.map(l=>{const L=log.filter(x=>x.q.lv===l),r=L.filter(x=>x.right).length;return `<div class="row"><span>${l}</span><span class="m"><i style="width:${L.length?r/L.length*100:0}%"></i></span><span class="v">${r}/${L.length}</span></div>`}).join('');
+  const miss=log.filter(x=>!x.right);
+  $('missH').textContent=miss.length?`Questions to review (${miss.length})`:'Nothing to review. Every answer was right.';
+  $('miss').innerHTML=miss.map(x=>`<li><div class="q">${esc(x.q.q)}</div><div class="y">Your answer: ${esc(x.yours)}</div><div class="a">Correct answer: ${esc(x.q.o[0])}</div><div style="color:var(--mute);margin-top:4px">${esc(x.q.e)}</div></li>`).join('');
+  $('copied').textContent='';window.scrollTo({top:0});
+}
+function home(){ $('quiz').classList.add('hide');$('result').classList.add('hide');$('start').classList.remove('hide');drawLevels(); }
+
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b)start(b.dataset.k)});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.j)});
+$('next').addEventListener('click',next);
+$('quit').addEventListener('click',home);
+$('again').addEventListener('click',()=>start(mode));
+$('other').addEventListener('click',home);
+$('copy').addEventListener('click',async()=>{
+  const name=$('name').value.trim();
+  const txt=`${name?name+' scored':'I scored'} ${score}/${set.length} on the Prime Time Quiz (${mode==='All'?'all levels':mode+' level'}).`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied!'}catch(err){$('copied').textContent=txt}
+});
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hide')||e.target.tagName==='INPUT')return;
+  if(/^[1-4]$/.test(e.key)&&picked===null)pick(+e.key-1);
+  else if(e.key==='Enter'&&picked!==null&&document.activeElement!==$('next')){e.preventDefault();next()}
+});
+drawLevels();
+}
+</script>
+</body>
+</html>
