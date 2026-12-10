@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prime Time Quiz · Grade 6 Math</title>
@@ -205,7 +207,7 @@ function drawLevels(){
   const cards=[...LV.map(l=>({k:l,t:l,d:DESC[l],n:20})),{k:'All',t:'All 60',d:'Easy, then Medium, then Hard',n:60}];
   $('levels').innerHTML=cards.map(c=>`<button class="lv" type="button" data-k="${c.k}"><b>${c.t}</b><span>${c.n} questions · ${c.d}</span>${best[c.k]!=null?`<span class="best">Your best: ${best[c.k]}/${c.n}</span>`:''}</button>`).join('');
 }
-function start(k){
+function start(k){gcEvent('prime-time-started','Prime Time quiz started');
   mode=k;
   set=(k==='All'?LV:[k]).flatMap(l=>shuf(Q[l]).map(q=>({...q,lv:l,opts:shuf(q.o.map((t,j)=>({t,c:j===0})))})));
   i=0;score=0;log=[];
@@ -236,7 +238,7 @@ function pick(j){
   $('next').disabled=false;$('next').focus({preventScroll:true});
 }
 function next(){ if(picked===null)return; if(++i<set.length)show(); else finish(); }
-function finish(){
+function finish(){gcEvent('prime-time-completed','Prime Time quiz completed');
   $('quiz').classList.add('hide');$('result').classList.remove('hide');
   const n=set.length,name=$('name').value.trim();
   const best=store.get('ptq-best')||{};if(best[mode]==null||score>best[mode]){best[mode]=score;store.set('ptq-best',best)}
@@ -272,5 +274,7 @@ document.addEventListener('keydown',e=>{
 drawLevels();
 }
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
